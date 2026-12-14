@@ -304,7 +304,7 @@ class WorkflowTests(unittest.TestCase):
         self.assertNotIn("refs/heads/master", build)
         self.assertNotIn("softprops", build)
         self.assertNotIn("continue-on-error", build)
-        self.assertIn("needs: [version, build-windows]", build)
+        self.assertIn("needs: [version, build-windows, sign-windows, verify-signed-windows]", build)
         order = ["publish.py check", "msbuild ", "xcodebuild ", "lipo -info",
                  "codesign --verify", 'notarytool submit "$ZIP_PATH"',
                  'notarytool submit "$DMG_PATH"', '["Accepted", "Accepted"]',
